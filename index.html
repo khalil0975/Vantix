@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeCraft — Trading Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">T</div><span>Trade<span class="green">Craft</span></span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
+    <button class="nav-item" data-page="learn"><span>▤</span> Learn</button>
+    <button class="nav-item" data-page="strategies"><span>⌁</span> Strategies</button>
+    <button class="nav-item" data-page="simulator"><span>↗</span> Demo simulator</button>
+    <button class="nav-item" data-page="risk"><span>◎</span> Risk calculator</button>
+    <button class="nav-item" data-page="quiz"><span>✳</span> Knowledge quiz</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar">T</div><div><b>Trader in training</b><small>Learning account</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">YOUR LEARNING JOURNEY</span><h2 id="page-title">Dashboard</h2></div><div class="top-right"><span class="status-dot"></span><span>Markets are for learning</span></div></header>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><span class="pill">YOUR STARTING POINT</span><h1>Build your trading<br><span class="green">knowledge.</span></h1><p>Learn the markets, practice your plan, and develop disciplined habits — one step at a time.</p><button class="primary" data-goto="learn">Start learning <span>→</span></button></div><div class="welcome-art"><div class="art-circle"></div><div class="chart-lines"><span>↗</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+  <div class="stats"><div class="stat"><label>COURSE PROGRESS</label><strong id="progress-label">0%</strong><div class="progress"><div id="progress-bar"></div></div><small>Complete lessons to progress</small></div><div class="stat"><label>LESSONS</label><strong id="lesson-count">0 / 6</strong><small>Core concepts to master</small></div><div class="stat"><label>DEMO BALANCE</label><strong id="balance-stat">$10,000</strong><small>Virtual funds only</small></div></div>
+  <div class="section-head"><div><h3>Your learning path</h3><p>Begin with the fundamentals, then build your toolkit.</p></div><button class="ghost" data-goto="learn">View all lessons →</button></div>
+  <div class="lesson-grid" id="dashboard-lessons"></div>
+  <div class="notice"><b>Trading involves risk.</b> This learning app is educational only. Demo figures are simulated and are not financial advice or real market data.</div>
+</section>
+<section id="learn" class="page"><div class="page-intro"><span class="pill">THE FOUNDATIONS</span><h1>Learn to trade</h1><p>Build your understanding before putting any capital at risk.</p></div><div class="lesson-grid" id="all-lessons"></div><div id="lesson-detail" class="lesson-detail hidden"></div></section>
+<section id="strategies" class="page"><div class="page-intro"><span class="pill">TOOLS & CONCEPTS</span><h1>Strategy library</h1><p>Study these approaches in a simulated environment. None guarantees a result.</p></div><div class="strategy-grid">
+<div class="strategy card"><div class="strategy-icon">〰</div><h3>Trend following</h3><p>Study the direction of price movement and learn to identify higher highs, higher lows, lower highs, and lower lows.</p><div class="tags"><span>Trend</span><span>Structure</span></div></div>
+<div class="strategy card"><div class="strategy-icon">▦</div><h3>Support & resistance</h3><p>Learn to mark zones where price has historically reacted. These zones can break and are not predictive guarantees.</p><div class="tags"><span>Price levels</span><span>Zones</span></div></div>
+<div class="strategy card"><div class="strategy-icon">⌁</div><h3>Breakout study</h3><p>Study how price behaves near a range boundary, including false breakouts and the importance of risk planning.</p><div class="tags"><span>Volatility</span><span>Confirmation</span></div></div>
+<div class="strategy card"><div class="strategy-icon">◷</div><h3>Moving averages</h3><p>Explore how moving averages smooth price data and how traders use them as one tool among many.</p><div class="tags"><span>Indicators</span><span>Trend</span></div></div>
+</div></section>
+<section id="simulator" class="page"><div class="page-intro"><span class="pill">PRACTICE ONLY</span><h1>Demo simulator</h1><p>Record hypothetical trades against a virtual balance. This is not connected to a broker or live prices.</p></div><div class="sim-grid"><div class="card balance-card"><label>VIRTUAL ACCOUNT BALANCE</label><h2 id="sim-balance">$10,000.00</h2><p>Simulated starting balance</p><form id="trade-form"><label>Trade outcome (virtual P/L)</label><input id="pnl" type="number" step="0.01" placeholder="e.g. 125 or -50" required><button class="primary" type="submit">Record simulated trade</button></form></div><div class="card"><h3>Trade history</h3><div id="trade-history" class="history"><p class="muted">No trades recorded yet. Try a virtual result above.</p></div><button class="ghost" id="reset-sim">Reset demo account</button></div></div><div class="notice">Keep practice realistic: define an entry, exit, stop, and reason before recording an outcome. This simple simulator does not model fees, slippage, or market execution.</div></section>
+<section id="risk" class="page"><div class="page-intro"><span class="pill">POSITION PLANNING</span><h1>Risk calculator</h1><p>Explore how risk, stop distance and position sizing relate. Calculation is educational, not a recommendation.</p></div><div class="card calculator"><div class="calc-fields"><div><label>Account balance ($)</label><input type="number" id="account" value="10000" min="0"></div><div><label>Risk per trade (%)</label><input type="number" id="riskpct" value="1" min="0" max="100" step="0.1"></div><div><label>Entry price</label><input type="number" id="entry" value="100" min="0" step="any"></div><div><label>Stop-loss price</label><input type="number" id="stop" value="98" min="0" step="any"></div></div><button class="primary" id="calculate">Calculate position size</button><div class="calc-results"><div><label>Amount at risk</label><strong id="riskamount">$100.00</strong></div><div><label>Units / shares</label><strong id="units">50</strong></div><div><label>Position value</label><strong id="position">$5,000.00</strong></div></div><p class="muted">Simplified calculation assumes the stop is filled exactly at the specified price and excludes fees, slippage, leverage and currency conversion.</p></div></section>
+<section id="quiz" class="page"><div class="page-intro"><span class="pill">CHECK YOUR KNOWLEDGE</span><h1>Quick quiz</h1><p>Test your understanding of basic trading concepts.</p></div><div class="card quiz-card"><div class="quiz-top"><span id="quiz-number">QUESTION 1 OF 5</span><span id="quiz-score">Score: 0</span></div><h2 id="quiz-question"></h2><div id="quiz-options" class="quiz-options"></div><div id="quiz-feedback"></div><button id="next-question" class="primary hidden">Next question →</button><button id="restart-quiz" class="ghost hidden">Try again</button></div></section>
+<footer>TradeCraft Academy <span>Education first · Practice safely</span></footer>
+</main></div>
+<script src="script.js"></script>
+</body></html>
